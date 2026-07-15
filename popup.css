@@ -1,0 +1,144 @@
+:root {
+  --bg: #0f1320;
+  --card: #1a2030;
+  --card2: #212a3d;
+  --border: #2c3650;
+  --text: #e6ebf5;
+  --muted: #8a97b4;
+  --accent: #4f8cff;
+  --accent2: #3a6fd6;
+  --ok: #2ecc71;
+  --err: #ff5c6c;
+  --warn: #f5b041;
+  --w: 420px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: var(--w);
+  font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #1c2740, #11182b);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-weight: 700; font-size: 14px; }
+.status { font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 600; }
+.status.idle { background: #333c52; color: var(--muted); }
+.status.ok { background: rgba(46,204,113,.18); color: var(--ok); }
+.status.bad { background: rgba(255,92,108,.18); color: var(--err); }
+.status.busy { background: rgba(79,140,255,.2); color: var(--accent); }
+.card {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.lbl { display: block; font-weight: 600; margin-bottom: 6px; }
+.lbl.sm { display: inline; font-weight: 500; }
+.muted { color: var(--muted); }
+.sm { font-size: 11px; }
+textarea {
+  width: 100%;
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  resize: vertical;
+  outline: none;
+}
+textarea:focus { border-color: var(--accent); }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+input[type="number"] {
+  width: 72px;
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 12px;
+  outline: none;
+}
+.spacer { flex: 1; }
+.btn {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--card2);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .15s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--accent2); }
+.btn.danger { background: transparent; border-color: var(--err); color: var(--err); }
+.btn.danger:hover:not(:disabled) { background: rgba(255,92,108,.12); }
+.btn.ghost { background: transparent; padding: 6px 10px; }
+.stats { gap: 6px; }
+.chip {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+}
+.chip b { font-size: 12px; }
+.chip.ok { border-color: rgba(46,204,113,.4); color: var(--ok); }
+.chip.err { border-color: rgba(255,92,108,.4); color: var(--err); }
+.progress { margin-top: 10px; }
+.progress.hidden { display: none; }
+.bar {
+  height: 6px;
+  background: var(--card2);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #6aa6ff);
+  transition: width .25s;
+}
+.results-wrap { margin-top: 10px; }
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.results th, .results td {
+  text-align: left;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--border);
+  word-break: break-all;
+}
+.results th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--card); }
+.results td.idx { color: var(--muted); width: 22px; }
+.results td.code { font-family: Consolas, monospace; }
+.results td.st { width: 90px; font-weight: 600; }
+.st.ok { color: var(--ok); }
+.st.err { color: var(--err); }
+.st.wait { color: var(--warn); }
+.results-wrap { max-height: 240px; overflow-y: auto; }
+.empty { text-align: center; padding: 14px; }
+.hidden { display: none; }
+.ft { padding: 8px 12px; }
+.ft a { color: var(--accent); }

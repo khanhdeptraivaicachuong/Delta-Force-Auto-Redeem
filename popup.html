@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DF Auto Redeem</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hd">
+    <div class="logo">🎁 Delta Force Auto Redeem</div>
+    <div id="status" class="status idle">Chưa kết nối</div>
+  </header>
+
+  <section class="card">
+    <label class="lbl" for="codes">Danh sách gift code <span class="muted">(mỗi code 1 dòng, dòng # bị bỏ qua)</span></label>
+    <textarea id="codes" rows="8" placeholder="CDFABC123XYZ&#10;CDFDEF456UVW&#10;..."></textarea>
+
+    <div class="row">
+      <label class="lbl sm" for="delay">Nghỉ giữa các code (ms):</label>
+      <input id="delay" type="number" min="300" step="100" value="1200" />
+      <span class="spacer"></span>
+      <button id="start" class="btn primary">Bắt đầu</button>
+      <button id="stop" class="btn danger" disabled>Dừng</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row stats">
+      <span class="chip ok">Thành công: <b id="c-ok">0</b></span>
+      <span class="chip err">Lỗi: <b id="c-err">0</b></span>
+      <span class="chip all">Tổng: <b id="c-all">0</b></span>
+      <span class="spacer"></span>
+      <button id="export" class="btn ghost" disabled>Xuất CSV</button>
+      <button id="clear" class="btn ghost" disabled>Xóa kết quả</button>
+    </div>
+    <div id="progress" class="progress hidden">
+      <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+      <div id="progress-text" class="muted sm"></div>
+    </div>
+    <div class="results-wrap">
+      <table id="results" class="results">
+        <thead>
+          <tr><th>#</th><th>Code</th><th>Trạng thái</th><th>Chi tiết</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="empty" class="empty muted">Chưa có kết quả. Dán code và bấm "Bắt đầu".</div>
+    </div>
+  </section>
+
+  <footer class="ft muted sm">
+    Mở trang <a href="https://redeem.df.garena.sg/vi/cdkgarena.html" target="_blank">redeem.df.garena.sg</a> &amp; đăng nhập trước khi redeem.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
